@@ -20,7 +20,7 @@ use m_random
    logical :: lupdate_randrot=.true. ! Update random (only used in sqrt scheme with local analysis)
    logical :: lsymsqrt=.true.    ! Symmetric square rood (only used in sqrt scheme)
    integer :: inflate=0          ! Don't inflate
-   integer :: infmult=1.0        ! Inflation multiplier
+   real    :: infmult=1.0        ! Inflation multiplier
 
 
 !observations class

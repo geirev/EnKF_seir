@@ -117,6 +117,7 @@ m_tecplot.o:      makefile
 m_tecplot.o:      m_enkfini.o
 m_tecplot.o:      m_ensave.o
 m_tecplot.o:      m_ensstd.o
+m_tecplot.o:      m_getday.o
 m_tecplot.o:      mod_diag.o
 m_tecplot.o:      mod_dimensions.o
 m_tecplot.o:      MODEL.CPP
@@ -126,6 +127,7 @@ m_tecplot.o:      mod_states.o
 m_tecplot.o:      m_readagegroups.o
 m_tecplot.o:      m_readinfile.o
 seir.o:      makefile
+seir.o:      m_analysis.o
 seir.o:      m_chisquared.o
 seir.o:      m_enkfini.o
 seir.o:      m_enkfpost.o

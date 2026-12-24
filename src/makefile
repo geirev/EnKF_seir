@@ -34,13 +34,7 @@ CPPMODEL  =
 
 CPPFLAGS = -traditional -P $(CPPARCH) $(CPPMODEL)
 
-#LIBDIR = /local/pgi/linux86/6.0/lib
-#LIBDIR = /local/intel/compiler90/ia32/fc/lib   -L /h/geve/lib/linux
-#LIBDIR = /h/geve/lib/linux  -L /usr/lib/gcc-lib/i386-redhat-linux/3.2.3 
-#LIBDIR = -L /h/geve/lib/linux  -L /usr/lib/gcc/x86_64-redhat-linux/3.4.3/32 -L/h/a152128/lib/linux 
-
-LIBS =  ./libsampling.a ./libenkfanalysis.a -llapack -lblas  -llapack /usr/lib/x86_64-linux-gnu/libfftw3.so.3
-
+LIBS =    ./libenkfanalysis.a ./libsampling.a -lblas -lfftw3 -llapack
 
 BINDIR = $(HOME)/bin
 
@@ -89,6 +83,13 @@ $(TARGET): $(INC2) $(OMOD) $(OBJECTS)
 install:
 	cp $(BUILD)/$(TARGET) $(BINDIR)
 
+libs: libsampling.a libenkfanalysis.a
+
+libsampling.a:
+	cd ../../EnKF_sampling/lib; make BUILD=../../EnKF_seir/build
+
+libenkfanalysis.a:
+	cd ../../EnKF_analysis/lib; make BUILD=../../EnKF_seir/build
 
 clean:
 	cd ./$(BUILD) ; rm -rf *.o *.mod *.f90 rii_files

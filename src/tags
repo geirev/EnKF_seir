@@ -1,13 +1,35 @@
 !_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
 !_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
-!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
-!_TAG_PROGRAM_NAME	Exuberant Ctags	//
-!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
-!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/AD.NORCERESEARCH.NO/geev/Dropbox/Progs/EnKF_seir/src/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+*	mod_diag.F90	/^   interface operator(*)/;"	i	module:mod_diag
+*	mod_params.F90	/^   interface operator(*)/;"	i	module:mod_params
+*	mod_states.F90	/^   interface operator(*)/;"	i	module:mod_states
+*	mod_substate.F90	/^   interface operator(*)/;"	i	module:mod_substate
++	mod_diag.F90	/^   interface operator(+)/;"	i	module:mod_diag
++	mod_params.F90	/^   interface operator(+)/;"	i	module:mod_params
++	mod_states.F90	/^   interface operator(+)/;"	i	module:mod_states
++	mod_substate.F90	/^   interface operator(+)/;"	i	module:mod_substate
+-	mod_diag.F90	/^   interface operator(-)/;"	i	module:mod_diag
+-	mod_params.F90	/^   interface operator(-)/;"	i	module:mod_params
+-	mod_states.F90	/^   interface operator(-)/;"	i	module:mod_states
+-	mod_substate.F90	/^   interface operator(-)/;"	i	module:mod_substate
 100	m_readagegroups.F90	/^     100 close(10)$/;"	l	subroutine:readagegroups	file:
 200	m_Rprior.F90	/^         200 rewind(10)$/;"	l	subroutine:Rprior	file:
 200	m_enkfini.F90	/^            200 nrlines(ic)=i-1$/;"	l	subroutine:enkfini	file:
+=	mod_diag.F90	/^   interface assignment(=)/;"	i	module:mod_diag
+=	mod_params.F90	/^   interface assignment(=)/;"	i	module:mod_params
+=	mod_states.F90	/^   interface assignment(=)/;"	i	module:mod_states
+=	mod_substate.F90	/^   interface assignment(=)/;"	i	module:mod_substate
 A	mod_diag.F90	/^      real A /;"	k	type:diag
+Apar	seir.F90	/^   real, allocatable :: Apar(/;"	v	program:seir
 C	mod_diag.F90	/^      real C /;"	k	type:diag
 C	mod_substate.F90	/^      real C /;"	k	type:substate
 CFR	mod_params.F90	/^      character(len=9) ::   CFR /;"	k	type:paramnames
@@ -79,7 +101,7 @@ days_in_year	m_getday.F90	/^   integer days_in_year(/;"	v	module:m_getday
 diag	mod_diag.F90	/^   type diag$/;"	t	module:mod_diag
 diag_diag_mult	mod_diag.F90	/^   function diag_diag_mult(/;"	f	module:mod_diag
 diag_real_mult	mod_diag.F90	/^   function diag_real_mult(/;"	f	module:mod_diag
-end_day	m_readvaccines.F90	/^   integer end_day$/;"	k	type:vaccine_data
+end_day	m_readvaccines.F90	/^   real end_day$/;"	k	type:vaccine_data
 enkfini	m_enkfini.F90	/^subroutine enkfini(/;"	s	module:m_enkfini
 enkfpost	m_enkfpost.F90	/^subroutine enkfpost(/;"	s	module:m_enkfpost
 enkfprep	m_enkfprep.F90	/^subroutine enkfprep(/;"	s	module:m_enkfprep
@@ -98,14 +120,12 @@ i	seir.F90	/^   in/;"	v	program:seir
 ic	m_enkfini.F90	/^      integer          ic /;"	k	type:observation
 ic	seir.F90	/^   integer i,ic,/;"	v	program:seir
 inflate	m_enkfini.F90	/^   integer :: inflate=/;"	v	module:m_enkfini
-infmult	m_enkfini.F90	/^   integer :: infmult=/;"	v	module:m_enkfini
+infmult	m_enkfini.F90	/^   real    :: infmult=/;"	v	module:m_enkfini
 iniens	m_iniens.F90	/^subroutine iniens(/;"	s	module:m_iniens
 inienspar	m_inienspar.F90	/^subroutine inienspar(/;"	s	module:m_inienspar
 innovation	m_enkfini.F90	/^   real, allocatable    :: innovation(/;"	v	module:m_enkfini
-inv_time	m_readvaccines.F90	/^   real    inv_time$/;"	k	type:vaccine_data
-j	seir.F90	/^   integer i,ic,k,j,/;"	v	program:seir
+j	seir.F90	/^   integer i,ic,j$/;"	v	program:seir
 jac	seir.F90	/^subroutine jac(/;"	s
-k	seir.F90	/^   integer i,ic,k,/;"	v	program:seir
 lRrescale	m_readinfile.F90	/^logical lRrescale /;"	v	module:m_readinfile
 lc	m_enkfini.F90	/^   logical ld,lh,lc /;"	v	module:m_enkfini
 ld	m_enkfini.F90	/^   logical ld,/;"	v	module:m_enkfini
@@ -113,12 +133,10 @@ lenkf	m_enkfini.F90	/^   logical lenkf /;"	v	module:m_enkfini
 lh	m_enkfini.F90	/^   logical ld,lh,/;"	v	module:m_enkfini
 lmeascorr	m_enkfini.F90	/^   logical lmeascorr /;"	v	module:m_enkfini
 lpost_pfactors	m_pfactors.F90	/^logical :: lpost_pfactors=/;"	v	module:m_pfactors
-lpost_pfactors	m_readvaccines.F90	/^logical :: lpost_pfactors=/;"	v	module:m_readvaccines
 lrandrot	m_enkfini.F90	/^   logical :: lrandrot=/;"	v	module:m_enkfini
 lrtime	m_readinfile.F90	/^logical lrtime /;"	v	module:m_readinfile
 lsymsqrt	m_enkfini.F90	/^   logical :: lsymsqrt=/;"	v	module:m_enkfini
 lupdate_randrot	m_enkfini.F90	/^   logical :: lupdate_randrot=/;"	v	module:m_enkfini
-m	seir.F90	/^   integer i,ic,k,j,m$/;"	v	program:seir
 m_Rmatrix	m_Rmatrix.F90	/^module m_Rmatrix$/;"	m
 m_Rprior	m_Rprior.F90	/^module m_Rprior$/;"	m
 m_chisquared	m_chisquared.F90	/^module m_chisquared$/;"	m
@@ -138,6 +156,7 @@ m_readinicond	m_readinicond.F90	/^module m_readinicond$/;"	m
 m_readvaccines	m_readvaccines.F90	/^module m_readvaccines$/;"	m
 m_solve	m_solve.F90	/^module m_solve$/;"	m
 m_tecplot	m_tecplot.F90	/^module m_tecplot$/;"	m
+max	mod_params.F90	/^   interface max$/;"	i	module:mod_params
 max_params	mod_params.F90	/^   function max_params(/;"	f	module:mod_params
 maxerrc	m_enkfini.F90	/^   real relerrc, minerrc, maxerrc,/;"	v	module:m_enkfini
 maxerrd	m_enkfini.F90	/^   real relerrd, minerrd, maxerrd /;"	v	module:m_enkfini
@@ -171,7 +190,7 @@ paramnames	mod_params.F90	/^   type paramnames$/;"	t	module:mod_params
 params	mod_params.F90	/^   type params$/;"	t	module:mod_params
 params_params_mult	mod_params.F90	/^   function params_params_mult(/;"	f	module:mod_params
 params_real_mult	mod_params.F90	/^   function params_real_mult(/;"	f	module:mod_params
-parnames	mod_parameters.F90	/^   type (paramnames) parnames$/;"	v	module:mod_parameters
+parnames	mod_parameters.F90	/^   type (paramnames), save :: parnames$/;"	v	module:mod_parameters
 parstd	mod_parameters.F90	/^   type (params) parstd$/;"	v	module:mod_parameters
 pf	m_pfactors.F90	/^real pf(/;"	v	module:m_pfactors
 pfactors	m_pfactors.F90	/^subroutine pfactors$/;"	s	module:m_pfactors
@@ -206,10 +225,13 @@ seir	seir.F90	/^program seir$/;"	p
 sev	mod_params.F90	/^      character(len=9) ::   sev /;"	k	type:paramnames
 sev	mod_params.F90	/^      real sev(/;"	k	type:params
 solve	m_solve.F90	/^subroutine solve(/;"	s	module:m_solve
+sqrt	mod_diag.F90	/^   interface sqrt$/;"	i	module:mod_diag
+sqrt	mod_states.F90	/^   interface sqrt$/;"	i	module:mod_states
+sqrt	mod_substate.F90	/^   interface sqrt$/;"	i	module:mod_substate
 sqrt_diag	mod_diag.F90	/^   function sqrt_diag(/;"	f	module:mod_diag
 sqrt_states	mod_states.F90	/^   type(states) function sqrt_states(/;"	f	module:mod_states
 sqrt_substate	mod_substate.F90	/^   function sqrt_substate(/;"	f	module:mod_substate
-start_day	m_readvaccines.F90	/^   integer start_day$/;"	k	type:vaccine_data
+start_day	m_readvaccines.F90	/^   real start_day$/;"	k	type:vaccine_data
 startday	m_getday.F90	/^   integer :: startday=/;"	v	module:m_getday
 states	mod_states.F90	/^   type states$/;"	t	module:mod_states
 states_real_mult	mod_states.F90	/^   type(states) function states_real_mult(/;"	f	module:mod_states
@@ -221,11 +243,14 @@ subtract_diag	mod_diag.F90	/^   function subtract_diag(/;"	f	module:mod_diag
 subtract_params	mod_params.F90	/^   function subtract_params(/;"	f	module:mod_params
 subtract_states	mod_states.F90	/^   type(states) function subtract_states(/;"	f	module:mod_states
 subtract_substate	mod_substate.F90	/^   function subtract_substate(/;"	f	module:mod_substate
+sum	mod_states.F90	/^   interface sum$/;"	i	module:mod_states
+sum	mod_substate.F90	/^   interface sum$/;"	i	module:mod_substate
 sum_states	mod_states.F90	/^  real function sum_states(/;"	f	module:mod_states
 sum_substate	mod_substate.F90	/^   function sum_substate(/;"	f	module:mod_substate
 t	m_enkfini.F90	/^      inte/;"	k	type:observation
 tecplot	m_tecplot.F90	/^subroutine tecplot(/;"	s	module:m_tecplot
+time	m_readvaccines.F90	/^   real time$/;"	k	type:vaccine_data
 time	mod_parameters.F90	/^   real :: time$/;"	v	module:mod_parameters
 truncation	m_enkfini.F90	/^   real :: truncation /;"	v	module:m_enkfini
-vaccine	m_readvaccines.F90	/^type (vaccine_/;"	v	module:m_readvaccines
+vaccine	m_readvaccines.F90	/^type(vaccine_/;"	v	module:m_readvaccines
 vaccine_data	m_readvaccines.F90	/^type vaccine_data$/;"	t	module:m_readvaccines

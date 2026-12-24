@@ -20,6 +20,7 @@ program seir
    use m_enkfpost
    use m_chisquared
    use m_readvaccines
+   use m_analysis, only : analysis
 
    implicit none
    integer i,ic,j
@@ -27,9 +28,9 @@ program seir
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
    type(states), allocatable :: ens(:,:)       ! Storage of the ensemble of solutions for printing
    type(params), allocatable :: enspar(:)      ! Ensemble of state variables ( parameters + initial conditions)
-
+   real, allocatable :: Apar(:,:)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Initialization 
+! Initialization
    call set_random_seed2
    call readinfile()                           ! Reads infile.in
    call Rprior()                               ! Sets the prior for R
@@ -61,18 +62,28 @@ program seir
 ! Prepare for first analysis computation
    call enkfprep(ens,enspar)
 
+   nrpar = size(transfer(enspar(1), [0.0]))
+   allocate(Apar(nrpar,nrens))
+
    do i=1,nesmda
       print '(a)','--------------------------------------------------------------------------------'
       print '(a,2I3)','ESMDA step:',i,nesmda
 
 ! Analysis step
-      nrpar=sizeof(enspar(1))/8
-      call analysis(enspar, R, E, S, D, innovation, nrpar, nrens, nrobs, .true., truncation, mode_analysis, &
+! Convert parameter ensemble to real matrix
+      Apar = reshape(transfer(enspar, [0.0]), [nrpar,nrens])
+
+! Ensemble analysis
+      call analysis(Apar, R, E, S, D, innovation, &
+                    nrpar, nrens, nrobs, .true., truncation, mode_analysis, &
                     lrandrot, lupdate_randrot, lsymsqrt, inflate, infmult, ne)
+
+! Convert updated matrix back to derived type
+      enspar = transfer(Apar, enspar, nrens)
 
 ! Check and print updated parameters
       call enkfpost(ens,enspar)
- 
+
 ! Posterior ensemble prediction
       call iniens(ens,enspar)                  ! Initialize ensemble of models from updated parameters
       do j=1,nrens
@@ -93,7 +104,8 @@ program seir
       p%sev(ic)=sum(enspar(1:nrens)%sev(ic))/real(nrens)
       p%cfr(ic)=sum(enspar(1:nrens)%cfr(ic))/real(nrens)
    enddo
-   call pfactors 
+   call pfactors
+   deallocate(Apar)
 
 end program
 
@@ -140,7 +152,7 @@ subroutine f(neqq, t, y, ydot)
       enddo
 
       RC(ic,ic,ir)=1.0 ! Diagonal is always one for contry-country interaction
-      R(:,:)= p%R(i,ic) * Rmat(:,:,ir,ic)  
+      R(:,:)= p%R(i,ic) * Rmat(:,:,ir,ic)
 
       ydot%group(ic)%V(:)  =    vacc(:) * y%group(ic)%S(:)
 
@@ -171,7 +183,7 @@ subroutine f(neqq, t, y, ydot)
 !  print *,'sum ydot and y (0.0 and 1.0)',sum(ydot),sum(y)/real(nc)
 
 end subroutine
- 
+
 subroutine jac(neqq, t, y, ml, mu, pd, nrowpd)
    use mod_dimensions
    use mod_states
